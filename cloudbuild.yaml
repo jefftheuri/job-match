@@ -1,0 +1,49 @@
+steps:
+  # Build the Docker image
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'build'
+      - '-t'
+      - 'gcr.io/$PROJECT_ID/job-match:$COMMIT_SHA'
+      - '-t'
+      - 'gcr.io/$PROJECT_ID/job-match:latest'
+      - '.'
+
+  # Push the image to Container Registry
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'push'
+      - 'gcr.io/$PROJECT_ID/job-match:$COMMIT_SHA'
+
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'push'
+      - 'gcr.io/$PROJECT_ID/job-match:latest'
+
+  # Deploy to Cloud Run
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: gcloud
+    args:
+      - 'run'
+      - 'deploy'
+      - 'job-match'
+      - '--image'
+      - 'gcr.io/$PROJECT_ID/job-match:$COMMIT_SHA'
+      - '--region'
+      - '${_REGION}'
+      - '--platform'
+      - 'managed'
+      - '--allow-unauthenticated'
+      - '--set-env-vars'
+      - 'GCP_PROJECT_ID=$PROJECT_ID,RAILS_MASTER_KEY=${_RAILS_MASTER_KEY}'
+      - '--memory'
+      - '512Mi'
+      - '--timeout'
+      - '300'
+
+substitutions:
+  _REGION: us-central1
+  _RAILS_MASTER_KEY: ''
+
+options:
+  logging: CLOUD_LOGGING_ONLY
