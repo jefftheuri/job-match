@@ -10,6 +10,7 @@ class RunsRepository < BaseRepository
   end
 
   def latest
+    return nil unless @firestore
     @firestore.col(collection_name)
       .order(:created_at, :desc)
       .limit(1)

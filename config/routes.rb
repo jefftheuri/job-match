@@ -5,6 +5,7 @@ Rails.application.routes.draw do
   # Can be used by load balancers and uptime monitors to verify that the app is live.
   get "up" => "rails/health#show", as: :rails_health_check
 
+  # ---- JSON API ----
   namespace :api do
     resources :companies, only: [:index, :show, :create, :update, :destroy]
     resources :roles, only: [:index, :show, :create, :update, :destroy]
@@ -13,4 +14,21 @@ Rails.application.routes.draw do
 
     post "webhooks/run", to: "webhooks#run"
   end
+
+  # ---- Dashboard UI ----
+  namespace :dashboard do
+    root "overview#index"
+
+    resources :companies
+    resources :roles
+    resources :jobs, only: [:index, :show]
+    resources :matches, only: [:index, :show]
+    resources :runs, only: [:index, :show] do
+      collection do
+        post :trigger
+      end
+    end
+  end
+
+  root "dashboard/overview#index"
 end

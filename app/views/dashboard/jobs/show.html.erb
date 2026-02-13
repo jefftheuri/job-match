@@ -1,0 +1,41 @@
+<div class="max-w-3xl">
+  <div class="flex items-center justify-between mb-6">
+    <h1 class="text-2xl font-bold text-gray-900"><%= @job[:title] %></h1>
+    <div class="space-x-2">
+      <% if @job[:url].present? %>
+        <%= link_to "Apply", @job[:url], target: "_blank", rel: "noopener", class: "bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700" %>
+      <% end %>
+      <%= link_to "Back", dashboard_jobs_path, class: "text-sm text-gray-600 hover:text-gray-900" %>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-6">
+    <dl class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div>
+        <dt class="text-sm font-medium text-gray-500">Company</dt>
+        <dd class="mt-1 text-sm text-gray-900"><%= @job[:company_name] %></dd>
+      </div>
+      <div>
+        <dt class="text-sm font-medium text-gray-500">Source</dt>
+        <dd class="mt-1"><%= connector_badge(@job[:source]) %></dd>
+      </div>
+      <div>
+        <dt class="text-sm font-medium text-gray-500">Location</dt>
+        <dd class="mt-1 text-sm text-gray-900"><%= @job[:location].presence || "Not specified" %></dd>
+      </div>
+      <div>
+        <dt class="text-sm font-medium text-gray-500">Fetched</dt>
+        <dd class="mt-1 text-sm text-gray-900"><%= time_ago_short(@job[:created_at]) %></dd>
+      </div>
+    </dl>
+  </div>
+
+  <% if @job[:description].present? %>
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+      <h2 class="text-lg font-semibold text-gray-900 mb-4">Description</h2>
+      <div class="prose prose-sm max-w-none text-gray-700">
+        <%= simple_format(@job[:description]) %>
+      </div>
+    </div>
+  <% end %>
+</div>

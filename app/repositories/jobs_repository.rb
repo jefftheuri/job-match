@@ -10,6 +10,7 @@ class JobsRepository < BaseRepository
   end
 
   def recent(limit: 50)
+    return [] unless @firestore
     @firestore.col(collection_name)
       .order(:created_at, :desc)
       .limit(limit)

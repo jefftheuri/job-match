@@ -1,0 +1,53 @@
+<div class="max-w-2xl">
+  <div class="flex items-center justify-between mb-6">
+    <h1 class="text-2xl font-bold text-gray-900"><%= @company[:name] %></h1>
+    <div class="space-x-2">
+      <%= link_to "Edit", edit_dashboard_company_path(@company[:id]), class: "bg-gray-100 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-200" %>
+      <%= link_to "Back", dashboard_companies_path, class: "text-sm text-gray-600 hover:text-gray-900" %>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+    <dl class="space-y-4">
+      <div>
+        <dt class="text-sm font-medium text-gray-500">Connector Type</dt>
+        <dd class="mt-1"><%= connector_badge(@company[:connector_type]) %></dd>
+      </div>
+
+      <div>
+        <dt class="text-sm font-medium text-gray-500">Status</dt>
+        <dd class="mt-1"><%= active_badge(@company[:active]) %></dd>
+      </div>
+
+      <% if @company[:lever_id].present? %>
+        <div>
+          <dt class="text-sm font-medium text-gray-500">Lever ID</dt>
+          <dd class="mt-1 text-sm text-gray-900"><%= @company[:lever_id] %></dd>
+        </div>
+      <% end %>
+
+      <% if @company[:greenhouse_id].present? %>
+        <div>
+          <dt class="text-sm font-medium text-gray-500">Greenhouse Board Token</dt>
+          <dd class="mt-1 text-sm text-gray-900"><%= @company[:greenhouse_id] %></dd>
+        </div>
+      <% end %>
+
+      <% if @company[:linkedin_search_terms].present? %>
+        <div>
+          <dt class="text-sm font-medium text-gray-500">LinkedIn Search Terms</dt>
+          <dd class="mt-1 text-sm text-gray-900"><%= @company[:linkedin_search_terms] %></dd>
+        </div>
+        <div>
+          <dt class="text-sm font-medium text-gray-500">LinkedIn Location</dt>
+          <dd class="mt-1 text-sm text-gray-900"><%= @company[:linkedin_location] %></dd>
+        </div>
+      <% end %>
+
+      <div>
+        <dt class="text-sm font-medium text-gray-500">Created</dt>
+        <dd class="mt-1 text-sm text-gray-900"><%= time_ago_short(@company[:created_at]) %></dd>
+      </div>
+    </dl>
+  </div>
+</div>

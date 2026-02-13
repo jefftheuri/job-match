@@ -1,0 +1,57 @@
+<div class="flex items-center justify-between mb-6">
+  <h1 class="text-2xl font-bold text-gray-900">Jobs</h1>
+</div>
+
+<!-- Search & Filter -->
+<div class="bg-white rounded-xl shadow-sm border border-gray-200 p-4 mb-6">
+  <%= form_with url: dashboard_jobs_path, method: :get, local: true, class: "flex flex-col sm:flex-row gap-3" do |f| %>
+    <div class="flex-1">
+      <input type="text" name="q" value="<%= params[:q] %>" placeholder="Search by title or company..."
+             class="w-full border border-gray-300 rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+    </div>
+    <div>
+      <select name="source" class="border border-gray-300 rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+        <option value="">All Sources</option>
+        <option value="lever" <%= "selected" if params[:source] == "lever" %>>Lever</option>
+        <option value="greenhouse" <%= "selected" if params[:source] == "greenhouse" %>>Greenhouse</option>
+        <option value="linkedin" <%= "selected" if params[:source] == "linkedin" %>>LinkedIn</option>
+      </select>
+    </div>
+    <div>
+      <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700">Search</button>
+    </div>
+  <% end %>
+</div>
+
+<div class="bg-white rounded-xl shadow-sm border border-gray-200">
+  <% if @jobs.any? %>
+    <table class="w-full">
+      <thead class="bg-gray-50">
+        <tr>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Title</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Company</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Source</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Location</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Fetched</th>
+          <th class="px-6 py-3"></th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-gray-200">
+        <% @jobs.each do |job| %>
+          <tr class="hover:bg-gray-50">
+            <td class="px-6 py-4 text-sm font-medium text-gray-900"><%= job[:title] %></td>
+            <td class="px-6 py-4 text-sm text-gray-600"><%= job[:company_name] %></td>
+            <td class="px-6 py-4"><%= connector_badge(job[:source]) %></td>
+            <td class="px-6 py-4 text-sm text-gray-600"><%= job[:location].presence || "—" %></td>
+            <td class="px-6 py-4 text-sm text-gray-500"><%= time_ago_short(job[:created_at]) %></td>
+            <td class="px-6 py-4 text-right">
+              <%= link_to "View", dashboard_job_path(job[:id]), class: "text-blue-600 hover:text-blue-800 text-sm font-medium" %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <div class="p-6 text-center text-gray-500">No jobs found. Trigger a run to fetch jobs.</div>
+  <% end %>
+</div>

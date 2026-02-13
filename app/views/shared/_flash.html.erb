@@ -1,0 +1,12 @@
+<% if flash[:notice] %>
+  <div class="mb-6 p-4 bg-green-50 border border-green-200 text-green-800 rounded-lg flex items-center justify-between" data-controller="flash-dismiss">
+    <span><%= flash[:notice] %></span>
+    <button data-action="flash-dismiss#dismiss" class="text-green-600 hover:text-green-800">&times;</button>
+  </div>
+<% end %>
+<% if flash[:alert] %>
+  <div class="mb-6 p-4 bg-red-50 border border-red-200 text-red-800 rounded-lg flex items-center justify-between" data-controller="flash-dismiss">
+    <span><%= flash[:alert] %></span>
+    <button data-action="flash-dismiss#dismiss" class="text-red-600 hover:text-red-800">&times;</button>
+  </div>
+<% end %>

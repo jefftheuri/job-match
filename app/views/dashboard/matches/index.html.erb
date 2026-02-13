@@ -1,0 +1,64 @@
+<div class="flex items-center justify-between mb-6">
+  <h1 class="text-2xl font-bold text-gray-900">Matches</h1>
+  <div>
+    <%= form_with url: dashboard_matches_path, method: :get, local: true, class: "flex gap-2" do %>
+      <select name="role_id" class="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500">
+        <option value="">All Roles</option>
+        <% @roles.each do |role| %>
+          <option value="<%= role[:id] %>" <%= "selected" if params[:role_id] == role[:id] %>><%= role[:title] %></option>
+        <% end %>
+      </select>
+      <button type="submit" class="bg-gray-100 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-200">Filter</button>
+    <% end %>
+  </div>
+</div>
+
+<% if @matches.any? %>
+  <% role_lookup = @roles.index_by { |r| r[:id] } %>
+  <% @matches_by_role.each do |role_id, matches| %>
+    <% role = role_lookup[role_id] %>
+    <div class="mb-8">
+      <h2 class="text-lg font-semibold text-gray-900 mb-3">
+        <%= role ? role[:title] : "Unknown Role" %>
+        <span class="text-sm font-normal text-gray-500">(<%= matches.size %> matches)</span>
+      </h2>
+
+      <div class="bg-white rounded-xl shadow-sm border border-gray-200">
+        <table class="w-full">
+          <thead class="bg-gray-50">
+            <tr>
+              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Job</th>
+              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Score</th>
+              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Notified</th>
+              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Date</th>
+              <th class="px-6 py-3"></th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-200">
+            <% matches.sort_by { |m| -(m[:score].to_i) }.each do |match| %>
+              <tr class="hover:bg-gray-50">
+                <td class="px-6 py-4 text-sm text-gray-900"><%= match[:job_id] %></td>
+                <td class="px-6 py-4"><%= score_badge(match[:score]) %></td>
+                <td class="px-6 py-4 text-sm">
+                  <% if match[:notified] %>
+                    <span class="text-green-600">Yes</span>
+                  <% else %>
+                    <span class="text-gray-400">No</span>
+                  <% end %>
+                </td>
+                <td class="px-6 py-4 text-sm text-gray-500"><%= time_ago_short(match[:created_at]) %></td>
+                <td class="px-6 py-4 text-right">
+                  <%= link_to "Details", dashboard_match_path(match[:id]), class: "text-blue-600 hover:text-blue-800 text-sm font-medium" %>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  <% end %>
+<% else %>
+  <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 text-center text-gray-500">
+    No matches found. Trigger a run to generate matches.
+  </div>
+<% end %>

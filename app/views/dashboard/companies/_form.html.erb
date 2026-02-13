@@ -1,0 +1,57 @@
+<div class="space-y-6" data-controller="connector-fields">
+  <div>
+    <label for="company_name" class="block text-sm font-medium text-gray-700 mb-1">Company Name</label>
+    <input type="text" name="company[name]" id="company_name" value="<%= @company[:name] %>"
+           class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500" required>
+  </div>
+
+  <div>
+    <label for="company_connector_type" class="block text-sm font-medium text-gray-700 mb-1">Connector Type</label>
+    <select name="company[connector_type]" id="company_connector_type"
+            data-connector-fields-target="select" data-action="connector-fields#toggle"
+            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+      <option value="lever" <%= 'selected' if @company[:connector_type] == 'lever' %>>Lever</option>
+      <option value="greenhouse" <%= 'selected' if @company[:connector_type] == 'greenhouse' %>>Greenhouse</option>
+      <option value="linkedin" <%= 'selected' if @company[:connector_type] == 'linkedin' %>>LinkedIn</option>
+    </select>
+  </div>
+
+  <div data-connector-fields-target="lever" class="<%= 'hidden' unless @company[:connector_type].nil? || @company[:connector_type] == 'lever' %>">
+    <label for="company_lever_id" class="block text-sm font-medium text-gray-700 mb-1">Lever Company ID</label>
+    <input type="text" name="company[lever_id]" id="company_lever_id" value="<%= @company[:lever_id] %>"
+           placeholder="e.g. acme-corp"
+           class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+  </div>
+
+  <div data-connector-fields-target="greenhouse" class="<%= 'hidden' unless @company[:connector_type] == 'greenhouse' %>">
+    <label for="company_greenhouse_id" class="block text-sm font-medium text-gray-700 mb-1">Greenhouse Board Token</label>
+    <input type="text" name="company[greenhouse_id]" id="company_greenhouse_id" value="<%= @company[:greenhouse_id] %>"
+           placeholder="e.g. betainc"
+           class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+  </div>
+
+  <div data-connector-fields-target="linkedin" class="<%= 'hidden' unless @company[:connector_type] == 'linkedin' %>">
+    <label for="company_linkedin_search_terms" class="block text-sm font-medium text-gray-700 mb-1">LinkedIn Search Terms</label>
+    <input type="text" name="company[linkedin_search_terms]" id="company_linkedin_search_terms" value="<%= @company[:linkedin_search_terms] %>"
+           placeholder="e.g. Acme software engineer"
+           class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+    <label for="company_linkedin_location" class="block text-sm font-medium text-gray-700 mb-1 mt-4">LinkedIn Location</label>
+    <input type="text" name="company[linkedin_location]" id="company_linkedin_location" value="<%= @company[:linkedin_location] || 'United States' %>"
+           class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+  </div>
+
+  <div class="flex items-center gap-2">
+    <input type="hidden" name="company[active]" value="false">
+    <input type="checkbox" name="company[active]" id="company_active" value="true"
+           <%= 'checked' if @company[:active].to_s != 'false' %>
+           class="h-4 w-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500">
+    <label for="company_active" class="text-sm font-medium text-gray-700">Active</label>
+  </div>
+
+  <div class="flex items-center gap-3">
+    <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700">
+      Save Company
+    </button>
+    <%= link_to "Cancel", dashboard_companies_path, class: "text-sm text-gray-600 hover:text-gray-900" %>
+  </div>
+</div>

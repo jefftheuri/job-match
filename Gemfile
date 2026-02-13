@@ -33,6 +33,14 @@ gem "google-cloud-firestore"
 # HTTP client for external API calls (Lever, Greenhouse, LinkedIn)
 gem "httparty"
 
+# Asset pipeline
+gem "propshaft"
+
+# Hotwire (Turbo + Stimulus) for SPA-like dashboard
+gem "importmap-rails"
+gem "turbo-rails"
+gem "stimulus-rails"
+
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
   gem "debug", platforms: %i[ mri windows ], require: "debug/prelude"

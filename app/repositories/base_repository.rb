@@ -7,16 +7,19 @@ class BaseRepository
   end
 
   def all
+    return [] unless @firestore
     @firestore.col(collection_name).get.map { |doc| doc_to_hash(doc) }
   end
 
   def find(id)
+    return nil unless @firestore
     doc = @firestore.col(collection_name).doc(id).get
     return nil unless doc.exists?
     doc_to_hash(doc)
   end
 
   def create(id: nil, attributes:)
+    raise "Firestore is not configured" unless @firestore
     ref = if id
       @firestore.col(collection_name).doc(id)
     else
@@ -28,6 +31,7 @@ class BaseRepository
   end
 
   def update(id, attributes:)
+    raise "Firestore is not configured" unless @firestore
     doc_ref = @firestore.col(collection_name).doc(id)
     doc = doc_ref.get
     return nil unless doc.exists?
@@ -37,6 +41,7 @@ class BaseRepository
   end
 
   def delete(id)
+    raise "Firestore is not configured" unless @firestore
     doc_ref = @firestore.col(collection_name).doc(id)
     doc = doc_ref.get
     return false unless doc.exists?
@@ -46,6 +51,7 @@ class BaseRepository
   end
 
   def where(field, operator, value)
+    return [] unless @firestore
     @firestore.col(collection_name).where(field, operator, value).get.map { |doc| doc_to_hash(doc) }
   end
 

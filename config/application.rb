@@ -36,9 +36,8 @@ module JobMatch
     # config.time_zone = "Central Time (US & Canada)"
     # config.eager_load_paths << Rails.root.join("extras")
 
-    # Only loads a smaller set of middleware suitable for API only apps.
-    # Middleware like session, flash, cookies can be added back manually.
-    # Skip views, helpers and assets when generating a new resource.
-    config.api_only = true
+    # Disabled api_only to support dashboard views alongside the JSON API.
+    # API controllers still inherit ActionController::API for lightweight responses.
+    config.api_only = false
   end
 end
